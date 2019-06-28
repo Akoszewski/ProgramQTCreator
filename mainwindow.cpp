@@ -1,0 +1,80 @@
+#include "mainwindow.h"
+#include "ui_mainwindow.h"
+#include "tablemodel.h"
+#include "inputdialog.h"
+#include "serializer.h"
+#include <QMessageBox>
+#include <QDebug>
+
+MainWindow::MainWindow(QWidget *parent) :
+    QMainWindow(parent),
+    ui(new Ui::MainWindow)
+{
+    ui->setupUi(this);
+    TableModel* tableModel = new TableModel;
+    ui->tableView->setModel(tableModel);
+    ui->tableView->horizontalHeader()->setSectionResizeMode(QHeaderView::Stretch);
+    ui->tableView->verticalHeader()->setVisible(false);
+    ui->tableView->setSelectionBehavior(QAbstractItemView::SelectRows);
+}
+
+MainWindow::~MainWindow()
+{
+    delete ui;
+}
+
+QVector<Record> MainWindow::getSelectedRecords(QModelIndexList selectedRows) const
+{
+    QVector<Record> records;
+    for(QModelIndex row : selectedRows)
+    {
+        records.append(Record(row.siblingAtColumn(0).data().toString(),
+                              row.siblingAtColumn(1).data().toString(),
+                              row.siblingAtColumn(2).data().toString()));
+    }
+    return records;
+}
+
+void MainWindow::on_add_button_clicked()
+{
+      InputDialog* dialog = new InputDialog(tr("Adding"));
+      dialog->show();
+      if(dialog->exec() == QDialog::Accepted) {
+          QStringList formData = dialog->getFormData();
+          ui->tableView->model()->insertRows(Serializer::get().getRecords().length(), 1, QModelIndex());
+          Serializer::get().addRecord(Record(formData[0], formData[1], formData[2]));
+      }
+}
+
+void MainWindow::on_edit_button_clicked()
+{
+    QItemSelectionModel* select = ui->tableView->selectionModel();
+    if (!select->hasSelection()) {
+        QMessageBox::information(nullptr, QObject::tr("Error"), QObject::tr("No row selected"));
+        return;
+    } else if (select->selectedRows().length() > 1) {
+        QMessageBox::information(nullptr, QObject::tr("Error"), QObject::tr("More than one row selected"));
+        return;
+    }
+    QVector<Record> selectedRecords = getSelectedRecords(select->selectedRows());
+
+    InputDialog* dialog = new InputDialog(tr("Editing"));
+    dialog->setFormData(selectedRecords[0]);
+    dialog->show();
+    if(dialog->exec() == QDialog::Accepted) {
+        QStringList formData = dialog->getFormData();
+        Serializer::get().replaceRecord(selectedRecords[0], Record(formData[0], formData[1], formData[2]));
+    }
+}
+
+void MainWindow::on_delete_button_clicked()
+{
+    QItemSelectionModel* select = ui->tableView->selectionModel();
+    if (!select->hasSelection()) {
+        QMessageBox::information(nullptr, QObject::tr("Error"), QObject::tr("No row selected"));
+        return;
+    }
+    QVector<Record> selectedRecords = getSelectedRecords(select->selectedRows());
+    Serializer::get().deleteRecords(selectedRecords);
+    ui->tableView->model()->removeRows(Serializer::get().getRecords().length(), selectedRecords.length(), QModelIndex());
+}
