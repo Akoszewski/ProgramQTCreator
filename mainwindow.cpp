@@ -30,7 +30,13 @@ QVector<Record> MainWindow::getSelectedRecords(QModelIndexList selectedRows) con
     {
         records.append(Record(row.siblingAtColumn(0).data().toString(),
                               row.siblingAtColumn(1).data().toString(),
-                              row.siblingAtColumn(2).data().toString()));
+                              row.siblingAtColumn(2).data().toString(),
+                              row.siblingAtColumn(3).data().toInt(),
+                              row.siblingAtColumn(4).data().toDouble(),
+                              row.siblingAtColumn(5).data().toDouble(),
+                              row.siblingAtColumn(6).data().toInt(),
+                              row.siblingAtColumn(7).data().toString(),
+                              row.siblingAtColumn(8).data().toString()));
     }
     return records;
 }
@@ -42,7 +48,9 @@ void MainWindow::on_add_button_clicked()
       if(dialog->exec() == QDialog::Accepted) {
           QStringList formData = dialog->getFormData();
           ui->tableView->model()->insertRows(Serializer::get().getRecords().length(), 1, QModelIndex());
-          Serializer::get().addRecord(Record(formData[0], formData[1], formData[2]));
+          Serializer::get().addRecord(Record(formData[0], formData[1], formData[2],
+                                        formData[3].toInt(), formData[4].toDouble(), formData[5].toDouble(),
+                                        formData[6].toInt(), formData[7], formData[8]));
       }
 }
 
@@ -63,7 +71,9 @@ void MainWindow::on_edit_button_clicked()
     dialog->show();
     if(dialog->exec() == QDialog::Accepted) {
         QStringList formData = dialog->getFormData();
-        Serializer::get().replaceRecord(selectedRecords[0], Record(formData[0], formData[1], formData[2]));
+        Serializer::get().replaceRecord(selectedRecords[0], Record(formData[0], formData[1], formData[2],
+                formData[3].toInt(), formData[4].toDouble(), formData[5].toDouble(),
+                formData[6].toInt(), formData[7], formData[8]));
     }
 }
 

@@ -17,9 +17,14 @@ public:
 private:
     QFormLayout* form;
     QDialogButtonBox* btnBox;
-    QLineEdit* authorEdit;
-    QLineEdit* titleEdit;
-    QLineEdit* yearEdit;
+    QLineEdit* editMarka;
+    QLineEdit* editModel;
+    QLineEdit* editRej;
+    QLineEdit* editDystans;
+    QLineEdit* editSpalanie;
+    QLineEdit* editKoszt;
+    QLineEdit* editImie;
+    QLineEdit* editNazwisko;
 private slots:
     void checkFilled();
 };

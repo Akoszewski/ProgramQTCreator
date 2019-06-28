@@ -14,22 +14,10 @@ Serializer::Serializer(const Serializer&)
 
 void Serializer::generateDefaultData()
 {
-    records.push_back(Record("J.R.R. Martin", "A Game of Thrones", "1996"));
-    records.push_back(Record("J.R.R. Tolkien", "Hobbit", "1937"));
-    records.push_back(Record("J.R.R. Martin", "A Game of Thrones", "1996"));
-    records.push_back(Record("J.R.R. Tolkien", "Hobbit", "1937"));
-    records.push_back(Record("J.R.R. Martin", "A Game of Thrones", "1996"));
-    records.push_back(Record("J.R.R. Tolkien", "Hobbit", "1937"));
-    records.push_back(Record("J.R.R. Martin", "A Game of Thrones", "1996"));
-    records.push_back(Record("J.R.R. Tolkien", "Hobbit", "1937"));
-    records.push_back(Record("J.R.R. Martin", "A Game of Thrones", "1996"));
-    records.push_back(Record("J.R.R. Tolkien", "Hobbit", "1937"));
-    records.push_back(Record("J.R.R. Martin", "A Game of Thrones", "1996"));
-    records.push_back(Record("J.R.R. Tolkien", "Hobbit", "1937"));
-    records.push_back(Record("J.R.R. Martin", "A Game of Thrones", "1996"));
-    records.push_back(Record("J.R.R. Tolkien", "Hobbit", "1937"));
-    records.push_back(Record("J.R.R. Martin", "A Game of Thrones", "1996"));
-    records.push_back(Record("J.R.R. Tolkien", "Hobbit", "1937"));
+    records.push_back(Record("Toyota", "Avensis", "123123", 200, 6, 12313, 1, "Steve", "Wonders"));
+    records.push_back(Record("Toyota", "Corolla", "123123", 1223, 6, 3123, 2, "Steve", "Wonders"));
+    records.push_back(Record("Tesla", "Model 3", "123123", 12, 6, 323, 3, "Steve", "Wonders"));
+    records.push_back(Record("Tesla", "Model X", "121213", 123, 6, 232, 4, "Steve", "Wonders"));
     saveRecords();
 }
 
@@ -44,7 +32,9 @@ void Serializer::loadRecords()
     QStringList elements = content.split(';');
     for (int i = 0; i < elements.size()/3; i++)
     {
-        records.push_back(Record(elements[3*i], elements[3*i+1], elements[3*i+2]));
+        records.push_back(Record(elements[3*i], elements[3*i+1], elements[3*i+2],
+                elements[3*i+3].toInt(), elements[3*i+4].toDouble(), elements[3*i+5].toDouble(),
+                elements[3*i+6].toInt(), elements[3*i+7], elements[3*i+8]));
     }
 }
 
@@ -57,7 +47,9 @@ void Serializer::saveRecords()
     QTextStream out(&file);
     for(auto record : records)
     {
-        out << record.getAuthor() << ";" << record.getTitle() << ";" << record.getYear() << ";";
+        out << record.marka << ";" << record.model << ";" << record.nrRej << ";"
+            << record.dystans << ";" << record.spalanie << ";" << record.koszt << ";"
+            << record.idKierowcy << ";" << record.imie << ";" << record.nazwisko;
     }
     file.close();
 }
@@ -75,7 +67,9 @@ void Serializer::addRecord(Record record)
         QMessageBox::information(nullptr, QObject::tr("Error"), QObject::tr("Could not open file"));
     };
     QTextStream out(&file);
-    out << record.getAuthor() << ";" << record.getTitle() << ";" << record.getYear() << ";";
+    out << record.marka << ";" << record.model << ";" << record.nrRej << ";"
+        << record.dystans << ";" << record.spalanie << ";" << record.koszt << ";"
+        << record.idKierowcy << ";" << record.imie << ";" << record.nazwisko;
     file.close();
 }
 

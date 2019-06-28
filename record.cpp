@@ -2,31 +2,21 @@
 
 Record::Record(){}
 
-Record::Record(const QString& author, const QString& title, const QString& year)
+Record::Record(const QString& marka, const QString& model, const QString& nrRej, int dystans, double spalanie, double koszt,
+               int idKierowcy, const QString& imie, const QString& nazwisko)
 {
-    this->author = author;
-    this->title = title;
-    this->year = year;
-}
-
-QString Record::getAuthor() const
-{
-    return author;
-}
-
-QString Record::getTitle() const
-{
-    return title;
-}
-
-QString Record::getYear() const
-{
-    return year;
+    this->marka = marka;
+    this->model = model;
+    this->nrRej = nrRej;
+    this->dystans = dystans;
+    this->spalanie = spalanie;
+    this->koszt = koszt;
+    this->idKierowcy = idKierowcy;
+    this->imie = imie;
+    this->nazwisko = nazwisko;
 }
 
 bool Record::operator==(const Record& record) const
 {
-    return (this->author == record.author &&
-            this->title == record.title &&
-            this->year == record.year);
+    return (this->idKierowcy == record.idKierowcy);
 }

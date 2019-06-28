@@ -10,17 +10,32 @@
 InputDialog::InputDialog(QString title)
   : QDialog()
 {
-    authorEdit = new QLineEdit;
-    titleEdit = new QLineEdit;
-    yearEdit = new QLineEdit;
+    editMarka = new QLineEdit;
+    editModel = new QLineEdit;
+    editRej = new QLineEdit;
+    editDystans = new QLineEdit;
+    editSpalanie = new QLineEdit;
+    editKoszt = new QLineEdit;
+    editImie = new QLineEdit;
+    editNazwisko = new QLineEdit;
     form = new QFormLayout;
-    form->addRow(tr("Author: "), authorEdit);
-    form->addRow(tr("Title: "), titleEdit);
-    form->addRow(tr("Year: "), yearEdit);
+    form->addRow(tr("Marka: "), editMarka);
+    form->addRow(tr("Model: "), editModel);
+    form->addRow(tr("Nr rejestracyjny: "), editRej);
+    form->addRow(tr("Dystans: "), editDystans);
+    form->addRow(tr("Spalanie: "), editSpalanie);
+    form->addRow(tr("Koszt: "), editKoszt);
+    form->addRow(tr("Imie: "), editImie);
+    form->addRow(tr("Nazwisko: "), editNazwisko);
     form->setSpacing(20);
-    connect(authorEdit, SIGNAL(textChanged(const QString&)), this, SLOT(checkFilled()));
-    connect(titleEdit, SIGNAL(textChanged(const QString&)), this, SLOT(checkFilled()));
-    connect(yearEdit, SIGNAL(textChanged(const QString&)), this, SLOT(checkFilled()));
+    connect(editMarka, SIGNAL(textChanged(const QString&)), this, SLOT(checkFilled()));
+    connect(editModel, SIGNAL(textChanged(const QString&)), this, SLOT(checkFilled()));
+    connect(editRej, SIGNAL(textChanged(const QString&)), this, SLOT(checkFilled()));
+    connect(editDystans, SIGNAL(textChanged(const QString&)), this, SLOT(checkFilled()));
+    connect(editSpalanie, SIGNAL(textChanged(const QString&)), this, SLOT(checkFilled()));
+    connect(editKoszt, SIGNAL(textChanged(const QString&)), this, SLOT(checkFilled()));
+    connect(editImie, SIGNAL(textChanged(const QString&)), this, SLOT(checkFilled()));
+    connect(editNazwisko, SIGNAL(textChanged(const QString&)), this, SLOT(checkFilled()));
 
     btnBox = new QDialogButtonBox;
     btnBox->setStandardButtons(QDialogButtonBox::Save | QDialogButtonBox::Cancel);
@@ -44,19 +59,24 @@ void InputDialog::checkFilled()
 QStringList InputDialog::getFormData() const
 {
     QStringList list;
-    if (authorEdit->text().isEmpty() || titleEdit->text().isEmpty() || yearEdit->text().isEmpty()) {
+    if (editMarka->text().isEmpty() || editModel->text().isEmpty() || editRej->text().isEmpty()) {
         return list;
     } else {
-        list.append(authorEdit->text());
-        list.append(titleEdit->text());
-        list.append(yearEdit->text());
+        list.append(editMarka->text());
+        list.append(editModel->text());
+        list.append(editRej->text());
     }
     return list;
 }
 
 void InputDialog::setFormData(Record record)
 {
-    authorEdit->setText(record.getAuthor());
-    titleEdit->setText(record.getTitle());
-    yearEdit->setText(record.getYear());
+    editMarka->setText(record.marka);
+    editModel->setText(record.model);
+    editRej->setText(record.nrRej);
+    editDystans->setText(QString::number(record.dystans));
+    editSpalanie->setText(QString::number(record.spalanie));
+    editKoszt->setText(QString::number(record.koszt));
+    editImie->setText(record.imie);
+    editNazwisko->setText(record.nazwisko);
 }

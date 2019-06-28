@@ -7,15 +7,18 @@ class Record
 {
 public:
     Record();
-    Record(const QString& author, const QString& title, const QString& year);
-    QString getAuthor() const;
-    QString getTitle() const;
-    QString getYear() const;
+    Record(const QString& marka, const QString& model, const QString& nrRej, int dystans, double spalanie, double koszt,
+           int idKierowcy, const QString& imie, const QString& nazwisko);
     bool operator==(const Record& record) const;
-private:
-    QString author;
-    QString title;
-    QString year;
+    QString marka;
+    QString model;
+    QString nrRej;
+    int dystans;
+    double spalanie;
+    double koszt;
+    int idKierowcy;
+    QString imie;
+    QString nazwisko;
 };
 
 #endif // RECORD_H
