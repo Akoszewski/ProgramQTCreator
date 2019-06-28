@@ -16,6 +16,7 @@ MainWindow::MainWindow(QWidget *parent) :
     ui->tableView->horizontalHeader()->setSectionResizeMode(QHeaderView::Stretch);
     ui->tableView->verticalHeader()->setVisible(false);
     ui->tableView->setSelectionBehavior(QAbstractItemView::SelectRows);
+    ui->doubleSpinBox->setValue(Serializer::get().kosztPaliwa);
 }
 
 MainWindow::~MainWindow()
@@ -86,5 +87,13 @@ void MainWindow::on_delete_button_clicked()
     }
     QVector<Record> selectedRecords = getSelectedRecords(select->selectedRows());
     Serializer::get().deleteRecords(selectedRecords);
-    ui->tableView->model()->removeRows(Serializer::get().getRecords().length(), selectedRecords.length(), QModelIndex());
+    for (auto row : select->selectedRows())
+    {
+        ui->tableView->model()->removeRow(row.row());
+    }
+}
+
+void MainWindow::on_calcButton_clicked()
+{
+    Serializer::get().updateCosts();
 }

@@ -18,6 +18,9 @@ public:
     void replaceRecord(Record record, Record newRecord);
     void deleteRecords(QVector<Record> recordsToRemove);
     QVector<Record>& getRecords();
+    double kosztPaliwa;
+    double calculateCost(double spalanie, int dystans);
+    double calculateCostPerLiter(double totalCost, double spalanie, int dystans);
 private:
     Serializer();
     Serializer(const Serializer&);
