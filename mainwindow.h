@@ -3,6 +3,7 @@
 
 #include <QMainWindow>
 #include <QModelIndexList>
+#include "tablemodel.h"
 #include "record.h"
 
 namespace Ui {
@@ -29,6 +30,7 @@ private slots:
 private:
     QVector<Record> getSelectedRecords(QModelIndexList selectedRows) const;
     Ui::MainWindow *ui;
+    TableModel* tableModel;
 };
 
 #endif // MAINWINDOW_H

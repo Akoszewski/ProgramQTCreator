@@ -76,6 +76,12 @@ QVariant TableModel::headerData(int section, Qt::Orientation orientation, int ro
     return QVariant();
 }
 
+void TableModel::refresh()
+{
+    beginResetModel();
+    endResetModel();
+}
+
 bool TableModel::insertRows(int position, int rows, const QModelIndex &parent)
 {
     beginInsertRows(parent, position, position + rows - 1);

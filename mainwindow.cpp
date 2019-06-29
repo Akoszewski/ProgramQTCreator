@@ -8,15 +8,16 @@
 
 MainWindow::MainWindow(QWidget *parent) :
     QMainWindow(parent),
-    ui(new Ui::MainWindow)
+    ui(new Ui::MainWindow),
+    tableModel(new TableModel)
 {
     ui->setupUi(this);
-    TableModel* tableModel = new TableModel;
     ui->tableView->setModel(tableModel);
     ui->tableView->horizontalHeader()->setSectionResizeMode(QHeaderView::Stretch);
     ui->tableView->verticalHeader()->setVisible(false);
     ui->tableView->setSelectionBehavior(QAbstractItemView::SelectRows);
     ui->doubleSpinBox->setValue(Serializer::get().kosztPaliwa);
+    tableModel->refresh();
 }
 
 MainWindow::~MainWindow()
@@ -95,5 +96,6 @@ void MainWindow::on_delete_button_clicked()
 
 void MainWindow::on_calcButton_clicked()
 {
-    Serializer::get().updateCosts();
+    Serializer::get().updateCosts(ui->doubleSpinBox->value());
+    tableModel->refresh();
 }

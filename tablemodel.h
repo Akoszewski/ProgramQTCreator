@@ -17,6 +17,7 @@ public:
     bool insertRows(int position, int rows, const QModelIndex &parent) override;
     bool removeRows(int position, int rows, const QModelIndex &parent) override;
     void addRecord(const Record& record);
+    void refresh();
 };
 
 #endif // TABLEMODEL_H

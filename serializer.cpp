@@ -26,12 +26,12 @@ double Serializer::calculateCostPerLiter(double totalCost, double spalanie, int 
 
 void Serializer::generateDefaultData()
 {
-    records.push_back(Record("Toyota", "Avensis", "SH72599", 200, 6, calculateCost(6, 200), 1, "Steve", "Wonders"));
-    records.push_back(Record("Toyota", "Corolla", "SH72499", 1223, 6, calculateCost(6, 1223), 2, "Steve", "Smith"));
-    records.push_back(Record("Nissan", "Navara", "SH72399", 12, 5, calculateCost(6, 12), 3, "Andrzej", "Kowalski"));
-    records.push_back(Record("Nissan", "Micra", "SH72299", 123, 4, calculateCost(6, 123), 4, "Jan", "Nowak"));
-    records.push_back(Record("Fiat", "Punto", "SH72299", 123, 6, calculateCost(6, 123), 4, "Sebastian", "Abramski"));
-    saveRecords();
+    records.push_back(Record("Toyota", "Avensis", "SH72599", 200, 6, 0, 1, "Steve", "Wonders"));
+    records.push_back(Record("Toyota", "Corolla", "SH72499", 1223, 6, 0, 2, "Steve", "Smith"));
+    records.push_back(Record("Nissan", "Navara", "SH72399", 12, 5, 0, 3, "Andrzej", "Kowalski"));
+    records.push_back(Record("Nissan", "Micra", "SH72299", 123, 4, 0, 4, "Jan", "Nowak"));
+    records.push_back(Record("Fiat", "Punto", "SH72299", 123, 6, 0, 4, "Sebastian", "Abramski"));
+    updateCosts(kosztPaliwa);
 }
 
 void Serializer::loadRecords()
@@ -113,3 +113,12 @@ void Serializer::deleteRecords(QVector<Record> recordsToRemove)
     saveRecords();
 }
 
+void Serializer::updateCosts(double costPerLiter)
+{
+    kosztPaliwa = costPerLiter;
+    for (int i = 0; i < records.length(); i++)
+    {
+        records[i].koszt = calculateCost(records[i].spalanie, records[i].dystans);
+    }
+    saveRecords();
+}
