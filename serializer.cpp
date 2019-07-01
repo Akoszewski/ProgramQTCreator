@@ -31,7 +31,7 @@ void Serializer::generateDefaultData()
     records.push_back(Record("Toyota", "Corolla", "SH72499", 1223, 6, 0, 2, "Steve", "Smith"));
     records.push_back(Record("Nissan", "Navara", "SH72399", 12, 5, 0, 3, "Andrzej", "Kowalski"));
     records.push_back(Record("Nissan", "Micra", "SH72299", 123, 4, 0, 4, "Jan", "Nowak"));
-    records.push_back(Record("Fiat", "Punto", "SH72299", 123, 6, 0, 4, "Sebastian", "Abramski"));
+    records.push_back(Record("Fiat", "Punto", "SH72299", 123, 6, 0, 5, "Sebastian", "Abramski"));
     updateCosts(kosztPaliwa);
 }
 

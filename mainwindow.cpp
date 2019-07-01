@@ -19,7 +19,9 @@ using namespace QtCharts;
 MainWindow::MainWindow(QWidget *parent) :
     QMainWindow(parent),
     ui(new Ui::MainWindow),
-    tableModel(new TableModel)
+    tableModel(new TableModel),
+    chartSizeX(800),
+    chartSizeY(600)
 {
     ui->setupUi(this);
     ui->tableView->setModel(tableModel);
@@ -29,16 +31,29 @@ MainWindow::MainWindow(QWidget *parent) :
     ui->doubleSpinBox->setValue(Serializer::get().kosztPaliwa);
     tableModel->refresh();  // odswierza żeby wstawiły się wstępnie obliczne koszty
 
-    QMenu* menu = menuBar()->addMenu(tr("Wykres"));
-    QAction* actionLiniowy = new QAction(tr("&Liniowy"), this);
-    connect(actionLiniowy, SIGNAL(triggered()), this, SLOT(drawLineChart()));
-    QAction* actionSlupkowy = new QAction(tr("&Słupkowy"), this);
-    connect(actionSlupkowy, SIGNAL(triggered()), this, SLOT(drawBarChart()));
-    QAction* actionKolowy = new QAction(tr("&Kołowy"), this);
-    connect(actionKolowy, SIGNAL(triggered()), this, SLOT(drawPieChart()));
-    menu->addAction(actionLiniowy);
-    menu->addAction(actionSlupkowy);
-    menu->addAction(actionKolowy);
+    QAction* actionLiniowyKoszt = new QAction(tr("&Liniowy"), this);
+    connect(actionLiniowyKoszt, SIGNAL(triggered()), this, SLOT(drawLineChartCost()));
+    QAction* actionLiniowySpalanie = new QAction(tr("&Liniowy"), this);
+    connect(actionLiniowySpalanie, SIGNAL(triggered()), this, SLOT(drawLineChartConsumption()));
+    QAction* actionSlupkowyKoszt = new QAction(tr("&Słupkowy"), this);
+    connect(actionSlupkowyKoszt, SIGNAL(triggered()), this, SLOT(drawBarChartCost()));
+    QAction* actionSlupkowySpalanie = new QAction(tr("&Słupkowy"), this);
+    connect(actionSlupkowySpalanie, SIGNAL(triggered()), this, SLOT(drawBarChartConsumption()));
+    QAction* actionKolowyKoszt = new QAction(tr("&Kołowy"), this);
+    connect(actionKolowyKoszt, SIGNAL(triggered()), this, SLOT(drawPieChartCost()));
+    QAction* actionKolowySpalanie = new QAction(tr("&Kołowy"), this);
+    connect(actionKolowySpalanie, SIGNAL(triggered()), this, SLOT(drawPieChartConsumption()));
+
+    QMenu* menuKoszt = menuBar()->addMenu(tr("Wykres kosztu"));
+    menuKoszt->addAction(actionLiniowyKoszt);
+    menuKoszt->addAction(actionSlupkowyKoszt);
+    menuKoszt->addAction(actionKolowyKoszt);
+
+    QMenu* menuSpalanie = menuBar()->addMenu(tr("Wykres spalania"));
+    menuSpalanie->addAction(actionLiniowySpalanie);
+    menuSpalanie->addAction(actionSlupkowySpalanie);
+    menuSpalanie->addAction(actionKolowySpalanie);
+
 }
 
 MainWindow::~MainWindow()
@@ -126,88 +141,152 @@ void MainWindow::on_export_button_clicked()
     Serializer::get().exportRecords();
 }
 
-void MainWindow::drawLineChart()
+void MainWindow::drawLineChartCost()
 {
     QChart *chart = new QChart();
     QLineSeries* series = new QLineSeries();
-    series->append(0, 6);
-    series->append(2, 4);
+    auto records = Serializer::get().getRecords();
+    for (int i = 0; i < Serializer::get().getRecords().length(); ++i)
+    {
+        series->append(i+1, records[i].koszt);
+    }
     chart->addSeries(series);
-    chart->setTitle("Wykres liniowy");
+    chart->setTitle("Wykres liniowy kosztu");
+    chart->createDefaultAxes();
 
     QChartView* chartView = new QChartView(chart);
     chartView->setRenderHint(QPainter::Antialiasing);
     QMainWindow* window = new QMainWindow();
     window->setCentralWidget(chartView);
-    window->resize(420, 300);
+    window->resize(chartSizeX, chartSizeY);
     window->show();
 }
 
-void MainWindow::drawPieChart()
+void MainWindow::drawLineChartConsumption()
 {
     QChart *chart = new QChart();
-
-    QPieSeries *series = new QPieSeries();
-    series->append("Jane", 1);
-    series->append("Joe", 2);
-    series->append("Andy", 3);
-    series->append("Barbara", 4);
-    series->append("Axel", 5);
-
+    QLineSeries* series = new QLineSeries();
+    auto records = Serializer::get().getRecords();
+    for (int i = 0; i < Serializer::get().getRecords().length(); ++i)
+    {
+        series->append(i+1, records[i].spalanie);
+    }
     chart->addSeries(series);
-    chart->setTitle("Wykres kolowy");
+    chart->setTitle("Wykres liniowy spalania");
+    chart->createDefaultAxes();
 
     QChartView* chartView = new QChartView(chart);
     chartView->setRenderHint(QPainter::Antialiasing);
     QMainWindow* window = new QMainWindow();
     window->setCentralWidget(chartView);
-    window->resize(420, 300);
+    window->resize(chartSizeX, chartSizeY);
     window->show();
 }
 
-void MainWindow::drawBarChart()
+void MainWindow::drawPieChartCost()
+{
+    QChart *chart = new QChart();
+    QPieSeries *series = new QPieSeries();
+
+    auto records = Serializer::get().getRecords();
+    for (int i = 0; i < Serializer::get().getRecords().length(); ++i)
+    {
+        series->append(records[i].imie + " " + records[i].nazwisko, records[i].koszt);
+    }
+
+    chart->addSeries(series);
+    chart->setTitle("Wykres kolowy kosztu");
+
+    QChartView* chartView = new QChartView(chart);
+    chartView->setRenderHint(QPainter::Antialiasing);
+    QMainWindow* window = new QMainWindow();
+    window->setCentralWidget(chartView);
+    window->resize(chartSizeX, chartSizeY);
+    window->show();
+}
+
+void MainWindow::drawPieChartConsumption()
+{
+    QChart *chart = new QChart();
+    QPieSeries *series = new QPieSeries();
+
+    auto records = Serializer::get().getRecords();
+    for (int i = 0; i < Serializer::get().getRecords().length(); ++i)
+    {
+        series->append(records[i].imie + " " + records[i].nazwisko, records[i].spalanie);
+    }
+
+    chart->addSeries(series);
+    chart->setTitle("Wykres kolowy spalania");
+
+    QChartView* chartView = new QChartView(chart);
+    chartView->setRenderHint(QPainter::Antialiasing);
+    QMainWindow* window = new QMainWindow();
+    window->setCentralWidget(chartView);
+    window->resize(chartSizeX, chartSizeY);
+    window->show();
+}
+
+void MainWindow::drawBarChartCost()
 {
     QChart *chart = new QChart();
     QBarSeries* series = new QBarSeries();
-    QStringList categories;
-    categories << "Jan" << "Feb" << "Mar" << "Apr" << "May" << "Jun";
-    QBarCategoryAxis *axisX = new QBarCategoryAxis();
-    axisX->append(categories);
-    chart->addAxis(axisX, Qt::AlignBottom);
-    series->attachAxis(axisX);
 
-    QBarSet *set0 = new QBarSet("Jane");
-    QBarSet *set1 = new QBarSet("John");
-    QBarSet *set2 = new QBarSet("Axel");
-    QBarSet *set3 = new QBarSet("Mary");
-    QBarSet *set4 = new QBarSet("Samantha");
-
-    *set0 << 1 << 2 << 3 << 4 << 5 << 6;
-    *set1 << 5 << 0 << 0 << 4 << 0 << 7;
-    *set2 << 3 << 5 << 8 << 13 << 8 << 5;
-    *set3 << 5 << 6 << 7 << 3 << 4 << 5;
-    *set4 << 9 << 7 << 5 << 3 << 1 << 2;
-
-    series->append(set0);
-    series->append(set1);
-    series->append(set2);
-    series->append(set3);
-    series->append(set4);
+    double maxvalue = 0;
+    auto records = Serializer::get().getRecords();
+    for (int i = 0; i < Serializer::get().getRecords().length(); ++i)
+    {
+        maxvalue = (records[i].koszt > maxvalue) ? records[i].koszt : maxvalue;
+        QBarSet* set = new QBarSet(records[i].imie + " " + records[i].nazwisko);
+        *set << records[i].koszt;
+        series->append(set);
+    }
 
     QValueAxis *axisY = new QValueAxis();
-    axisY->setRange(0, 15);
+    axisY->setRange(0, maxvalue);
+
     chart->addAxis(axisY, Qt::AlignLeft);
     series->attachAxis(axisY);
     chart->addSeries(series);
-    chart->setTitle("Wykres slupkowy");
-
+    chart->setTitle("Wykres slupkowy kosztu");
     chart->legend()->setVisible(true);
     chart->legend()->setAlignment(Qt::AlignBottom);
-
     QChartView* chartView = new QChartView(chart);
     chartView->setRenderHint(QPainter::Antialiasing);
     QMainWindow* window = new QMainWindow();
     window->setCentralWidget(chartView);
-    window->resize(420, 300);
+    window->resize(chartSizeX, chartSizeY);
+    window->show();
+}
+
+void MainWindow::drawBarChartConsumption()
+{
+    QChart *chart = new QChart();
+    QBarSeries* series = new QBarSeries();
+
+    double maxvalue = 0;
+    auto records = Serializer::get().getRecords();
+    for (int i = 0; i < Serializer::get().getRecords().length(); ++i)
+    {
+        maxvalue = (records[i].spalanie > maxvalue) ? records[i].spalanie : maxvalue;
+        QBarSet* set = new QBarSet(records[i].imie + " " + records[i].nazwisko);
+        *set << records[i].spalanie;
+        series->append(set);
+    }
+
+    QValueAxis *axisY = new QValueAxis();
+    axisY->setRange(0, maxvalue);
+
+    chart->addAxis(axisY, Qt::AlignLeft);
+    series->attachAxis(axisY);
+    chart->addSeries(series);
+    chart->setTitle("Wykres slupkowy spalania");
+    chart->legend()->setVisible(true);
+    chart->legend()->setAlignment(Qt::AlignBottom);
+    QChartView* chartView = new QChartView(chart);
+    chartView->setRenderHint(QPainter::Antialiasing);
+    QMainWindow* window = new QMainWindow();
+    window->setCentralWidget(chartView);
+    window->resize(chartSizeX, chartSizeY);
     window->show();
 }

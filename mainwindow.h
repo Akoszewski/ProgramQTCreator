@@ -29,16 +29,24 @@ private slots:
 
     void on_export_button_clicked();
 
-    void drawLineChart();
+    void drawLineChartCost();
 
-    void drawPieChart();
+    void drawLineChartConsumption();
 
-    void drawBarChart();
+    void drawPieChartCost();
+
+    void drawPieChartConsumption();
+
+    void drawBarChartCost();
+
+    void drawBarChartConsumption();
 
 private:
     QVector<Record> getSelectedRecords(QModelIndexList selectedRows) const;
     Ui::MainWindow *ui;
     TableModel* tableModel;
+    int chartSizeX;
+    int chartSizeY;
 };
 
 #endif // MAINWINDOW_H
