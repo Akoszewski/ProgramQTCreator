@@ -27,6 +27,8 @@ private slots:
 
     void on_calcButton_clicked();
 
+    void on_export_button_clicked();
+
 private:
     QVector<Record> getSelectedRecords(QModelIndexList selectedRows) const;
     Ui::MainWindow *ui;

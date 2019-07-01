@@ -2,6 +2,7 @@
 #include <QMessageBox>
 #include <QTextStream>
 #include <QDebug>
+#include <QStandardPaths>
 
 Serializer::Serializer()
   : filename("model.csv")
@@ -69,6 +70,37 @@ void Serializer::saveRecords()
             << record.idKierowcy << ";" << record.imie << ";" << record.nazwisko << ";";
     }
     file.close();
+}
+
+void Serializer::exportRecords()
+{
+    QString orygExportedName = "samochody";
+    QString exportedName = orygExportedName;
+    QString path = QStandardPaths::writableLocation(QStandardPaths::DocumentsLocation) + "\\" + exportedName + ".csv";
+    int counter = 2;
+    while (QFile::exists(path))
+    {
+
+        exportedName = orygExportedName + QString::number(counter);
+        path = path = QStandardPaths::writableLocation(QStandardPaths::DocumentsLocation) + "\\" + exportedName + ".csv";
+        counter++;
+    }
+    QFile file(path);
+    if(!file.open(QIODevice::WriteOnly)) {
+        QMessageBox::information(nullptr, QObject::tr("Error"), QObject::tr("Nie udalo sie utworzyc pliku"));
+        return;
+    }
+    QTextStream out(&file);
+    out << "Marka;Model;Numer rejestracyjny;Dystans;Spalanie;Koszt;ID kierowcy;Imie;Nazwisko" << endl;
+    for(auto record : records)
+    {
+        out << record.marka << ";" << record.model << ";" << record.nrRej << ";"
+            << record.dystans << ";" << record.spalanie << ";" << record.koszt << ";"
+            << record.idKierowcy << ";" << record.imie << ";" << record.nazwisko << ";" << endl;
+    }
+    file.close();
+    QMessageBox::information(nullptr, QObject::tr("Eksportowanie"),
+                             QObject::tr(("Dane zostaly wyeksportowane do pliku " + exportedName + ".csv" + " w folderze Dokumenty").toLocal8Bit().data()));
 }
 
 QVector<Record>& Serializer::getRecords()

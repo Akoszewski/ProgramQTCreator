@@ -99,3 +99,8 @@ void MainWindow::on_calcButton_clicked()
     Serializer::get().updateCosts(ui->doubleSpinBox->value());
     tableModel->refresh();
 }
+
+void MainWindow::on_export_button_clicked()
+{
+    Serializer::get().exportRecords();
+}

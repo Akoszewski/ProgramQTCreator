@@ -22,6 +22,7 @@ public:
     double calculateCost(double spalanie, int dystans);
     double calculateCostPerLiter(double totalCost, double spalanie, int dystans);
     void updateCosts(double costPerLiter);
+    void exportRecords();
 private:
     Serializer();
     Serializer(const Serializer&);
