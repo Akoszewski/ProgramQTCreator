@@ -29,6 +29,12 @@ private slots:
 
     void on_export_button_clicked();
 
+    void drawLineChart();
+
+    void drawPieChart();
+
+    void drawBarChart();
+
 private:
     QVector<Record> getSelectedRecords(QModelIndexList selectedRows) const;
     Ui::MainWindow *ui;
