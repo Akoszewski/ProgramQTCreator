@@ -15,7 +15,6 @@ InputDialog::InputDialog(QString title)
     editRej = new QLineEdit;
     editDystans = new QLineEdit;
     editSpalanie = new QLineEdit;
-    editKoszt = new QLineEdit;
     editImie = new QLineEdit;
     editNazwisko = new QLineEdit;
     form = new QFormLayout;
@@ -24,7 +23,6 @@ InputDialog::InputDialog(QString title)
     form->addRow(tr("Nr rejestracyjny: "), editRej);
     form->addRow(tr("Dystans: "), editDystans);
     form->addRow(tr("Spalanie: "), editSpalanie);
-    form->addRow(tr("Koszt: "), editKoszt);
     form->addRow(tr("Imie: "), editImie);
     form->addRow(tr("Nazwisko: "), editNazwisko);
     form->setSpacing(20);
@@ -33,7 +31,6 @@ InputDialog::InputDialog(QString title)
     connect(editRej, SIGNAL(textChanged(const QString&)), this, SLOT(checkFilled()));
     connect(editDystans, SIGNAL(textChanged(const QString&)), this, SLOT(checkFilled()));
     connect(editSpalanie, SIGNAL(textChanged(const QString&)), this, SLOT(checkFilled()));
-    connect(editKoszt, SIGNAL(textChanged(const QString&)), this, SLOT(checkFilled()));
     connect(editImie, SIGNAL(textChanged(const QString&)), this, SLOT(checkFilled()));
     connect(editNazwisko, SIGNAL(textChanged(const QString&)), this, SLOT(checkFilled()));
 
@@ -59,12 +56,17 @@ void InputDialog::checkFilled()
 QStringList InputDialog::getFormData() const
 {
     QStringList list;
-    if (editMarka->text().isEmpty() || editModel->text().isEmpty() || editRej->text().isEmpty()) {
+    if (editMarka->text().isEmpty() || editModel->text().isEmpty() || editRej->text().isEmpty()
+            || editDystans->text().isEmpty() || editSpalanie->text().isEmpty() || editImie->text().isEmpty() || editNazwisko->text().isEmpty()) {
         return list;
     } else {
         list.append(editMarka->text());
         list.append(editModel->text());
         list.append(editRej->text());
+        list.append(editDystans->text());
+        list.append(editSpalanie->text());
+        list.append(editImie->text());
+        list.append(editNazwisko->text());
     }
     return list;
 }
@@ -76,7 +78,6 @@ void InputDialog::setFormData(Record record)
     editRej->setText(record.nrRej);
     editDystans->setText(QString::number(record.dystans));
     editSpalanie->setText(QString::number(record.spalanie));
-    editKoszt->setText(QString::number(record.koszt));
     editImie->setText(record.imie);
     editNazwisko->setText(record.nazwisko);
 }

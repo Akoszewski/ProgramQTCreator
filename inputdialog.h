@@ -22,7 +22,6 @@ private:
     QLineEdit* editRej;
     QLineEdit* editDystans;
     QLineEdit* editSpalanie;
-    QLineEdit* editKoszt;
     QLineEdit* editImie;
     QLineEdit* editNazwisko;
 private slots:

@@ -87,8 +87,8 @@ void MainWindow::on_add_button_clicked()
           QStringList formData = dialog->getFormData();
           ui->tableView->model()->insertRows(Serializer::get().getRecords().length(), 1, QModelIndex());
           Serializer::get().addRecord(Record(formData[0], formData[1], formData[2],
-                                        formData[3].toInt(), formData[4].toDouble(), formData[5].toDouble(),
-                                        formData[6].toInt(), formData[7], formData[8]));
+                                        formData[3].toInt(), formData[4].toDouble(), Serializer::get().calculateCost(formData[4].toDouble(), formData[3].toInt()),
+                                        Serializer::get().getRecords().length() + 1, formData[5], formData[6]));
       }
 }
 
@@ -109,9 +109,9 @@ void MainWindow::on_edit_button_clicked()
     dialog->show();
     if(dialog->exec() == QDialog::Accepted) {
         QStringList formData = dialog->getFormData();
-        Serializer::get().replaceRecord(selectedRecords[0], Record(formData[0], formData[1], formData[2],
-                formData[3].toInt(), formData[4].toDouble(), formData[5].toDouble(),
-                formData[6].toInt(), formData[7], formData[8]));
+        Serializer::get().replaceRecord(selectedRecords[0], Record(Record(formData[0], formData[1], formData[2],
+                formData[3].toInt(), formData[4].toDouble(), Serializer::get().calculateCost(formData[4].toDouble(), formData[3].toInt()),
+                Serializer::get().getRecords().length() + 1, formData[5], formData[6])));
     }
 }
 
@@ -123,11 +123,11 @@ void MainWindow::on_delete_button_clicked()
         return;
     }
     QVector<Record> selectedRecords = getSelectedRecords(select->selectedRows());
-    Serializer::get().deleteRecords(selectedRecords);
     for (auto row : select->selectedRows())
     {
         ui->tableView->model()->removeRow(row.row());
     }
+    Serializer::get().deleteRecords(selectedRecords);
 }
 
 void MainWindow::on_calcButton_clicked()
